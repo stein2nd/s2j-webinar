@@ -2,6 +2,14 @@
 
 ## unreleased
 
+## 0.0.1 - 2026-11-20
+
+### Changed
+
+* CI — [`.github/workflows/`](.github/workflows/) を `actions/checkout@v5` / `actions/setup-node@v5`、実行用 Node **24** に更新 (Actions 本体の Node v20非推奨アノテーション解消)
+* npm (dev) — `@wordpress/*` パッチ、`stylelint-config-standard-scss` **18** / `stylelint` **18.1**、`rollup` / `vite` / `sass` / ESLint 等 ([`package.json`](package.json)。Stylelint v18向け **overrides** は維持)
+* [`composer.lock`](composer.lock) — PHPStan **2.3.7** 等 dev 依存パッチ
+
 ## 0.0.1 - 2026-11-05
 
 ### Fixed
