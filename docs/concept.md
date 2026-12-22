@@ -1,21 +1,21 @@
 # S2J Webinar - コンセプト
 
-## 背景
+## 背景 `{@concept:s-h001}`
 
 * 営業担当者がイベントを GatherPress で管理しつつ、Zoom Webinar を同じ編集画面から登録・更新したい。
 * `kis-event-manager` の置き換え先として、イベント UI、呼び出し側、計算を分離したい。
 
-## 課題
+## 課題 `{@concept:s-h002}`
 
 * Zoom REST のパス・ボディ・差分規則を WordPress 側に埋め込むと、テストと差し替えが難しい。
 * トークンとメタは WordPress に残る必要がある。
 * GatherPress フォークに機能を混ぜると上流追従が重い。
 
-## 解決の方針
+## 解決の方針 `{@concept:s-h003}`
 
 計算は Composer ライブラリ (純関数)。本プラグインは OAuth、HTTP、メタ、画面のアダプタ。GatherPress は公開 Slot だけで拡張します。
 
-## 主なユースケース
+## 主なユースケース `{@concept:s-h004}`
 
 | やりたいこと | 画面 | 本プラグインの動き |
 | --- | --- | --- |
@@ -27,7 +27,7 @@
 | アンケートだけ後付け | 同上の「同期」 | `synced` + Survey の `ready` なら `attach_survey` のみ (専用ボタンなし) |
 | 開催中を公開リンクに反映 | Webhook | セッション `started` と `Event::set_online`。`ended` では公開リンクを空にしない |
 
-## 処理フロー (同期)
+## 処理フロー (同期) `{@concept:s-h005}`
 
 ```mermaid
 flowchart TD
@@ -45,7 +45,7 @@ flowchart TD
 
 概念図です。create / update / 登壇者差分の map 成功直後に `_s2j_webinar_last_sent` / `_s2j_webinar_last_panelists` を即時永続化する点、「Zoom で開く」が本図と別経路である点の正本は [sync_execution_spec.md](./sync_execution_spec.md) です。サービス側の列順・失敗中断は [usage_spec](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/interfaces/usage_spec.md)。
 
-## 関連
+## 関連 `{@concept:s-h006}`
 
 * 概要: [overview.md](./overview.md)
 * 原則: [principles.md](./principles.md)

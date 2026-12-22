@@ -3,13 +3,13 @@
 本ドキュメントは、本プラグインが永続化する **キーと意味**、および **メタ ↔ WebinarRecord** の対応を定義します。
 レコードフィールドの意味・不足コードの正本は Webinar Service です。
 
-## 非対象
+## 非対象 `{@data_dictionary:s-h001}`
 
 * Zoom API のフィールド名とパス (サービス `docs/core/request_spec.md`)
 * 検証条件の列挙 (サービス `docs/core/validation_spec.md`)
 * Survey 文書のフィールド (Survey Service / Survey プラグイン)
 
-## 用語
+## 用語 `{@data_dictionary:s-h002}`
 
 | 用語 | 意味 |
 | --- | --- |
@@ -20,11 +20,11 @@
 | セッション状態 | `_s2j_webinar_session.phase`。レコード status とは別 |
 | 登壇者 (Panelist) | UI、仕様の見出しは「登壇者」。キー、op、サービス用語は `panelists` / Panelist。初出で対応づける |
 
-## イベントメタ (本プラグイン所有)
+## イベントメタ (本プラグイン所有) `{@data_dictionary:s-h003}`
 
 接頭辞は `_s2j_webinar_` です。いずれも保護メタとします。**個別キーごと** に `register_post_meta` します。1オブジェクトにまとめる形は初版に入れません (詳細は [admin_ui_spec.md](./admin_ui_spec.md))。意味の正本は本表です。
 
-### パネル編集キー (`show_in_rest`)
+### パネル編集キー (`show_in_rest`) `{@data_dictionary:s-showinrest}`
 
 `show_in_rest` = true、`auth_callback` は `edit_post` 相当。投稿更新でパネルから載せる。
 
@@ -37,7 +37,7 @@
 | `_s2j_webinar_cover_art_id` | int | CoverArt attachment ID。未登録はメタなし (`0` は [`OperationalMaterialMeta`](../includes/Meta/OperationalMaterialMeta.php) が削除)。検証: [`coverart_flyer_spec.md §保存経路](./coverart_flyer_spec.md#保存経路) |
 | `_s2j_webinar_flyer_id` | int | フライヤー PDF attachment ID。同上 |
 
-### サーバー管理キー (`show_in_rest` しない)
+### サーバー管理キー (`show_in_rest` しない) `{@data_dictionary:s-showinrest-2}`
 
 同期、Webhook、get マッピングが書く。クライアントからの REST 書き込み対象にしない。
 
@@ -52,7 +52,7 @@
 | `_s2j_webinar_last_panelists` | array | 前回 Zoom に送った登壇者 `{ name, email }[]`。差分の `previous_panelists` 用。本体の `last_sent` に混ぜない |
 | `_s2j_webinar_session` | object | `phase` (`idle` / `started` / `ended`) と任意の受信時刻 |
 
-### セッション `phase` のライフサイクル
+### セッション `phase` のライフサイクル `{@data_dictionary:s-phase}`
 
 | 状態 | いつ |
 | --- | --- |
@@ -60,7 +60,7 @@
 | `started` | Webhook `webinar.started` のみ |
 | `ended` | Webhook `webinar.ended` のみ |
 
-### `_s2j_webinar_last_sent` の形
+### `_s2j_webinar_last_sent` の形 `{@data_dictionary:s-s2jwebinarlastsent}`
 
 create / update の **map 成功直後**に、送った本体項目を `update_post_meta` で永続化します (列の登壇者 / survey 成否を待たない。列末の一括書き戻しに頼らない)。登壇者・アンケートは含めません。
 
@@ -74,13 +74,13 @@ create / update の **map 成功直後**に、送った本体項目を `update_p
 * `auto_recording`
 * `approval_type`
 
-### メタに持たないもの
+### メタに持たないもの `{@data_dictionary:s-h008}`
 
 * `start_url` (揮発。保存しない)
 * Survey 文書本体 (`_s2j_webinar_survey` は Survey プラグインの所有)
 * Zoom パス / ボディの複製
 
-## メタ ↔ WebinarRecord
+## メタ ↔ WebinarRecord `{@data_dictionary:s-webinarrecord}`
 
 組立時に本プラグインが埋める対応です。サービスは左列の WP キー名を知りません。
 
@@ -103,7 +103,7 @@ create / update の **map 成功直後**に、送った本体項目を `update_p
 
 マッピング後のレコードは、対応するメタに書き戻します。`start_url` は書き戻しません。`join_url` / `webinar_uuid` が空の場合は既存メタを触らない (`join_url` が空なら公開欄も触らない。create / update / get 共通。空にするのは delete 成功時のみ)。
 
-## dirty / synced の判定 (本プラグイン)
+## dirty / synced の判定 (本プラグイン) `{@data_dictionary:s-dirty-synced}`
 
 1. `webinar_id` が空:
    * `last_error` 非空、またはメタ status が `error` → `error`
@@ -118,7 +118,7 @@ create / update の **map 成功直後**に、送った本体項目を `update_p
 
 比較前に、メール以外の文字列は trim してかまいません。`approval_type` は文字列 `"0"` と整数 `0` を同一とみなします。
 
-## サイト option
+## サイト option `{@data_dictionary:s-option}`
 
 Settings API の group / name は、本キーとそろえます。秘密は配布物とログに出しません。
 
@@ -136,7 +136,7 @@ Settings API の group / name は、本キーとそろえます。秘密は配�
 
 OAuth の `redirect_uri` は option に持たず、`admin-post.php` の固定アクション URL を都度組み立てます ([oauth_and_settings_spec.md](./oauth_and_settings_spec.md))。
 
-### 拡張フィルター (option 外)
+### 拡張フィルター (option 外) `{@data_dictionary:s-option-2}`
 
 | フィルター | 用途 |
 | --- | --- |
@@ -147,20 +147,20 @@ Connect 時の `wp_safe_redirect` 向けに **`allowed_redirect_hosts` に `zoom
 
 イベントメタの `_s2j_webinar_provider` は **レコード組立用** (イベント単位。空なら `zoom`)。サイト option `s2j_webinar_provider` は **画面・文言・将来の接続先選択** 用。初版は両方 `zoom` でよい。
 
-## Survey メタ (所有は Survey プラグイン)
+## Survey メタ (所有は Survey プラグイン) `{@data_dictionary:s-survey-survey}`
 
 | キー | 本プラグインの扱い |
 | --- | --- |
 | `_s2j_webinar_survey` | 読むだけ。`status === 'ready'` の場合に限り `plan` の `survey_document` に載せる。書き込まない。アンインストール対象外 |
 
-## GatherPress メタ (所有は GatherPress)
+## GatherPress メタ (所有は GatherPress) `{@data_dictionary:s-gatherpress-gatherpress}`
 
 | キー | 本プラグインの扱い |
 | --- | --- |
 | `gatherpress_datetime` 等 | 開始・終了、timezone、終日の読み取り ([gatherpress_boundary_spec.md](./gatherpress_boundary_spec.md)) |
 | `gatherpress_online_event_link` | create / update / get で `join_url` 非空の場合のみ書き込み (`Event::set_online` 等)。空なら既存を触らない。`webinar.started` で維持 / 再設定可。`webinar.ended` では空にしない |
 
-## アンインストールで消すもの (明示リスト)
+## アンインストールで消すもの (明示リスト) `{@data_dictionary:s-h015}`
 
 ワイルドカード `_s2j_webinar_*` は使いません。
 
@@ -172,7 +172,7 @@ Connect 時の `wp_safe_redirect` 向けに **`allowed_redirect_hosts` に `zoom
 | GatherPress メタ | 消さない |
 | Zoom 上の Webinar / アンケート | 変更しない |
 
-## 一貫性ルール
+## 一貫性ルール `{@data_dictionary:s-h016}`
 
 * コード名は snake_case のまま扱い、画面に生コードを出さない。
 * レコード status と Survey `status` とセッション `phase` を混同して書かない。

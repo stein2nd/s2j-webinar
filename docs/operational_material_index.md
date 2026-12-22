@@ -2,7 +2,7 @@
 
 コア仕様の正本は [specs.md](./specs.md) です。本ページは **運用素材** の索引です (2026-10-12に `docs/` 正本に反映)。
 
-## プロバイダ (製品方針)
+## プロバイダ (製品方針) `{@operational_material_index:s-h001}`
 
 S2J Webinar エコシステムは **接続先 (プロバイダ) を差し替え可能** な汎用プロダクトです ([principles.md](./principles.md) §6)。
 
@@ -10,7 +10,7 @@ S2J Webinar エコシステムは **接続先 (プロバイダ) を差し替え�
 * **拡張:** コントリビューターが Service の Adapter と (必要なら) プラグイン UI を追加できる。使わない接続先の空実装は置かない。
 * **運用素材:** CoverArt / フライヤーはプロバイダ非依存。Source Tracking + QR は **プロバイダ共通 UI + 接続先別取り込み**。API 調査節は **v0.0.2初実装 `zoom` 向けメモ** です。
 
-## スコープ (合意済みの方向)
+## スコープ (合意済みの方向) `{@operational_material_index:s-h002}`
 
 * 混在方針
     * CoverArt / フライヤーは **接続先 HTTP 不要** のため本プラグインのイベントパネルに載せる。
@@ -24,7 +24,7 @@ S2J Webinar エコシステムは **接続先 (プロバイダ) を差し替え�
 | UTM 別 Source Tracking + QR | **[S2J Webinar Source QR](https://github.com/stein2nd/s2j-webinar-source-qr)** (`s2j-webinar-source-qr`) | 非目標 (後続) | 仕様確定 (コンパニオン [`docs/`](https://github.com/stein2nd/s2j-webinar-source-qr/tree/main/docs)) |
 | 配配メール (ラクス) 連携・集客可視化 | — | 非目標 | **対象外** (別途検討) |
 
-## S2J Webinar Source QR との関係
+## S2J Webinar Source QR との関係 `{@operational_material_index:s-s2j-webinar-source-qr}`
 
 v0.0.2の QR / Source Tracking は **本プラグイン (S2J Webinar) には実装せず**、コンパニオン **[S2J Webinar Source QR](https://github.com/stein2nd/s2j-webinar-source-qr)** に置きます ([S2J Webinar Survey](https://github.com/stein2nd/s2j-webinar-survey) + [survey_handoff_spec.md](./survey_handoff_spec.md) と同型)。
 
@@ -37,7 +37,7 @@ CoverArt / フライヤーは **本プラグインのみ** です。Source QR �
 | 接続先 HTTP | OAuth ・同期・定義 / (任意) 取り込み GET の **唯一の token 正本** | 手入力 QR は単体可。定義 / 取り込みは **Webinar 経由** |
 | 仕様ドキュメント | 本 `docs/` ([下表](#仕様ファイル-v020)) | [`docs/`](https://github.com/stein2nd/s2j-webinar-source-qr/tree/main/docs) (**プラグイン v0.0.1** 正本) |
 
-## 仕様ファイル (v0.0.2)
+## 仕様ファイル (v0.0.2) `{@operational_material_index:s-v0}`
 
 コンパニオン実装仕様: [s2j-webinar-source-qr / docs/](https://github.com/stein2nd/s2j-webinar-source-qr/tree/main/docs)
 
@@ -50,14 +50,14 @@ CoverArt / フライヤーは **本プラグインのみ** です。Source QR �
 | [source_qr_tracking_rest_spec.md](./source_qr_tracking_rest_spec.md) | Source Tracking **取り込み REST** (Source QR 向け GET) |
 | 起草証跡 | [archive/mod-v0-0-2-operational-material/](./archive/mod-v0-0-2-operational-material/) |
 
-## v0.0.2の位置付け (実装順)
+## v0.0.2の位置付け (実装順) `{@operational_material_index:s-v0-2}`
 
 v0.0.1コア (OAuth → 同期 → Webhook → Survey `attach_survey`) **完了後**、同じマイルストーン内の **運用素材** として v0.0.2を実装します。
 
 1. CoverArt / フライヤー (本プラグイン。API 調査不要)
 2. UTM 別 QR (コンパニオン + Webinar Service の **プロバイダ Adapter**。**リンク作成は接続先ポータル**、WP は取り込み・手入力・ QR。v0.0.2取り込みは `zoom` のみ)
 
-## 実装の優先順位 (Marketplace 不要で進める順)
+## 実装の優先順位 (Marketplace 不要で進める順) `{@operational_material_index:s-marketplace}`
 
 [status.md §品質・スモーク](./status.md#status-quality) が Marketplace 不要範囲で緑になったあと、運用素材は次の順で着手します。
 
@@ -70,12 +70,12 @@ v0.0.1コア (OAuth → 同期 → Webhook → Survey `attach_survey`) **完了�
 
 **P2の分割理由:** Source QR 初版は **定義 REST + 手入力 URL + QR** だけで完了可 ([source_qr_handoff_spec.md](./source_qr_handoff_spec.md))。取り込み REST は Zoom ポータルでリンク作成後の **一覧 GET** に限定され、API でソース作成は不可 (下記調査表)。
 
-## 接続先 Source Tracking 調査 (初実装 `zoom`)
+## 接続先 Source Tracking 調査 (初実装 `zoom`) `{@operational_material_index:s-source-tracking-zoom}`
 
 プロバイダごとに API / ポータル可否が異なります。下記は **プロバイダ `zoom` 限定** の調査結果です (2026-10-11)。他プロバイダ追加時は同形式の節を足します。  
 API は更新され得るため、**実装着手時に [Zoom Meeting API](https://developers.zoom.us/docs/api/meetings/) で再確認** します。
 
-### `zoom`: ソース名付きでリンクを **作成** できるか
+### `zoom`: ソース名付きでリンクを **作成** できるか `{@operational_material_index:s-zoom}`
 
 > このウェビナーに対して、このソース名用のソース追跡リンクを作成してくれ
 
@@ -100,11 +100,11 @@ API は更新され得るため、**実装着手時に [Zoom Meeting API](https:
 
 詳細 UI は [S2J Webinar Source QR / admin_ui_spec.md](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/admin_ui_spec.md) です (handoff は [source_qr_handoff_spec.md](./source_qr_handoff_spec.md))。
 
-### `zoom` のみ後日検討
+### `zoom` のみ後日検討 `{@operational_material_index:s-zoom-2}`
 
 * **繰り返しウェビナー** と `GET …/tracking_sources` の実例差 (集計不一致の報告等)。GatherPress **1イベント = 1Webinar** 想定のため v0.0.2では扱いません。
 
-## 関連リポジトリ (v0.0.2想定)
+## 関連リポジトリ (v0.0.2想定) `{@operational_material_index:s-v0-3}`
 
 | 名称 | v0.0.2での役割 |
 | --- | --- |
@@ -113,7 +113,7 @@ API は更新され得るため、**実装着手時に [Zoom Meeting API](https:
 | **[s2j-webinar-service](https://github.com/stein2nd/s2j-webinar-service)** | Webinar 同期 + Source Tracking **取り込み** Adapter (v0.0.2: `zoom`) |
 | **[S2J Webinar Survey](https://github.com/stein2nd/s2j-webinar-survey)** | コンパニオン UX の参照モデル (本プラグインは Survey handoff のみ) |
 
-## 実装反映時に追随する正本
+## 実装反映時に追随する正本 `{@operational_material_index:s-h011}`
 
 仕様は `docs/` に確定済みです。コード実装 PR では、おおむね次も同バッチで更新します。
 
@@ -124,7 +124,7 @@ API は更新され得るため、**実装着手時に [Zoom Meeting API](https:
 
 **P1 / P2 / handoff (Webinar) 反映済 (2026-10-19):** CoverArt / フライヤー、定義 REST、取り込み REST、hook `s2j_webinar.open_source_qr`、Gutenberg セクション。**残 (Local):** Source QR 側 UI 残のみ。**HTTPS:** 実 Zoom `tracking-sources` (E2/E3)。
 
-## 改訂履歴
+## 改訂履歴 `{@operational_material_index:s-h012}`
 
 | 日付 | 内容 |
 | --- | --- |

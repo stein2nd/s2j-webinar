@@ -7,11 +7,11 @@
 
 **いまの置き場:** 確定仕様の正本は `docs/` です。大きな改訂案は `docs_mod/` で起草します。
 
-## 共通仕様
+## 共通仕様 `{@specs:s-h001}`
 
 * [SPECS.md (共通仕様)](https://github.com/stein2nd/wp-plugin-spec/blob/main/docs/SPECS.md)
 
-## 計算の正本 (Composer ライブラリ)
+## 計算の正本 (Composer ライブラリ) `{@specs:s-composer}`
 
 Webinar の検証・操作計画・リクエスト材料・応答マッピングの規則は、本プラグインには置きません。
 
@@ -20,9 +20,9 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 * 公開 API: [php_api_spec.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/interfaces/php_api_spec.md)
 * 使用方法: [usage_spec.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/interfaces/usage_spec.md)
 
-## 読み方ガイド
+## 読み方ガイド `{@specs:s-h003}`
 
-### 推奨読み順 (初読)
+### 推奨読み順 (初読) `{@specs:s-h004}`
 
 1. **[concept.md](./concept.md)** — なぜ存在するか
 2. **[overview.md](./overview.md)** — 責務と非対応
@@ -34,9 +34,9 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 8. **[admin_ui_spec.md](./admin_ui_spec.md)** — 設定とイベントパネル
 9. **[sync_execution_spec.md](./sync_execution_spec.md)** — plan → `build_webinar_request` → HTTP → map
 
-### 役割別
+### 役割別 `{@specs:s-h005}`
 
-#### 実装者 (本プラグイン)
+#### 実装者 (本プラグイン) `{@specs:s-h006}`
 
 1. [architecture.md](./architecture.md)
 2. [data_dictionary.md](./data_dictionary.md)
@@ -48,14 +48,14 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 8. [status.md](./status.md)
 9. [governance/documentation_governance.md](./governance/documentation_governance.md)
 
-#### サービス側の実装者
+#### サービス側の実装者 `{@specs:s-h007}`
 
 1. [サービス docs/specs.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/specs.md)
 2. 本プラグインの境界だけ [plugin_spec.md](./plugin_spec.md) の「サービスとの境界」と [data_dictionary.md](./data_dictionary.md)
 
-## ドキュメント一覧
+## ドキュメント一覧 `{@specs:s-h008}`
 
-### Why
+### Why `{@specs:s-why}`
 
 | ドキュメント | 内容 |
 | --- | --- |
@@ -65,7 +65,7 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 | [設計原則](./principles.md) | FOP (Functional Object-Oriented Programming)、境界、SoT |
 | [統合見取り図](./plugin_spec.md) | 要約。細部は分割仕様 |
 
-### What (データと画面)
+### What (データと画面) `{@specs:s-what}`
 
 | ドキュメント | 内容 |
 | --- | --- |
@@ -75,7 +75,7 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 | [プロバイダー設定ガイド](./provider_setup_guides.md) | GatherPress → Webinar と Marketplace の対応 (Zoom 初版) |
 | [管理 UI](./admin_ui_spec.md) | 設定画面、イベントパネル |
 
-### How (実行)
+### How (実行) `{@specs:s-how}`
 
 | ドキュメント | 内容 |
 | --- | --- |
@@ -89,7 +89,7 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 | [Source Tracking 取り込み REST](./source_qr_tracking_rest_spec.md) | `GET …/tracking-sources` |
 | [運用素材用語](./glossary_operational.md) | v0.0.2 - 横断用語 |
 
-### 運用
+### 運用 `{@specs:s-h012}`
 
 | ドキュメント | 内容 |
 | --- | --- |
@@ -98,7 +98,7 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 | [ドキュメンテーション・ガバナンス](./governance/documentation_governance.md) | SoT、用語、lint、`docs_mod` → `docs`、archive |
 | [archive 索引](./archive/README.md) | 完了イニシアチブの凍結一覧 |
 
-## Source of Truth
+## Source of Truth `{@specs:s-source-of-truth}`
 
 食い違う場合は、計算規則はサービス側を直し、本キットの境界記述を追随させます。メタキー名をサービス仕様に書き戻しません。
 
@@ -110,7 +110,7 @@ Webinar の検証・操作計画・リクエスト材料・応答マッピング
 | 画面、HTTP 実行、Webhook、i18n | 本 `docs/` の分割仕様 |
 | ユーザー向け最短手順 | ルート `README.md` |
 
-## 補足
+## 補足 `{@specs:s-h014}`
 
 * 本プラグインはアダプタである。GatherPress フォーク本体は改変しない。
 * 設問の検査・助言は [S2J Webinar Survey](https://github.com/stein2nd/s2j-webinar-survey) / Survey Service である。本プラグインは `ready` 文書の添付だけを担う。

@@ -1,21 +1,21 @@
 # S2J Webinar - 同期実行の仕様
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@sync_execution_spec:s-h001}`
 
 パネル操作から Zoom までの一連の実行順と、失敗時の中断・メタ書き戻しを固定します。列の意味と材料の正本はサービスです。
 
-## 非対象
+## 非対象 `{@sync_execution_spec:s-h002}`
 
 * パス / ボディ / マッピング規則 (サービス `docs/core/`)
 * OAuth 材料の中身 (サービス oauth_spec。トークン保存は [oauth_and_settings_spec.md](./oauth_and_settings_spec.md))
 
-## 前提
+## 前提 `{@sync_execution_spec:s-h003}`
 
 * Composer パッケージ `s2j/webinar-service` を Packagist 名だけで require している。
 * アクセス・トークンが有効 (必要ならリフレッシュ済み)。
 * 呼び出しは UI → 本プラグイン PHP → Service。クライアントから Service を直接呼ばない。
 
-## パイプライン (書き込み…「同期」/ 削除)
+## パイプライン (書き込み…「同期」/ 削除) `{@sync_execution_spec:s-h004}`
 
 「Zoom で開く」は本パイプラインを使わない。下記 [get (「Zoom で開く」)](#get-zoom-で開く) を使う。
 
@@ -55,7 +55,7 @@
 サービス側の使用例: [usage_spec.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/interfaces/usage_spec.md)。  
 本プラグインは usage の `intend_get` 例を採用しない。「Zoom で開く」は下記の `build_webinar_request( 'get', … )` 直呼びのみ。
 
-## context の組み立て
+## context の組み立て `{@sync_execution_spec:s-context}`
 
 | キー | 本プラグインの渡し方 |
 | --- | --- |
@@ -68,7 +68,7 @@
 
 `last_sent` (本体項目) と `last_panelists` (登壇者) は混ぜません。
 
-## 操作別の注意
+## 操作別の注意 `{@sync_execution_spec:s-h006}`
 
 | 操作 | 本プラグイン |
 | --- | --- |
@@ -79,7 +79,7 @@
 | 登壇者 (Panelist) | メール単位の remove。全員の一括削除 API は使わない (サービス規則) |
 | attach_survey | [survey_handoff_spec.md](./survey_handoff_spec.md)。通常の「同期」に含める。別ボタンは持たない |
 
-### get (「Zoom で開く」)
+### get (「Zoom で開く」) `{@sync_execution_spec:s-get-zoom}`
 
 書き込み用の `validate` → `plan` は通しません (topic / 登壇者 / 日時の不足でとめない)。`plan(…, { intend_get: true })` は使いません (dirty 等で書き込み op が混ざるのを防ぐ)。ゲートは **`webinar_id` 非空** のみ。空なら適切なメッセージ文で終了し、HTTP しません。
 
@@ -99,17 +99,17 @@
 
 空の `operations` (書き込み plan) は正常です (`none` という op はない)。ユーザーに「変更なし」旨を出してよい。
 
-## HTTP 成功の扱い
+## HTTP 成功の扱い `{@sync_execution_spec:s-http}`
 
 * サービスの map が `2xx` を成功とみなす (正本は result_spec)。
 * 本プラグインは、ステータス・コードとボディを map に渡し、独自に成功判定を二重定義しない。
 
-## 例外
+## 例外 `{@sync_execution_spec:s-h009}`
 
 * サービスの `InvalidArgumentException` (未知 op、必須 step 欠落等) は握りつぶさない。ログ (トークンなし) と適切なメッセージ文。
 * ネットワークエラーは `error` + `last_error` をメタに残して中断してよい。
 
-## 関連
+## 関連 `{@sync_execution_spec:s-h010}`
 
 * 管理 UI: [admin_ui_spec.md](./admin_ui_spec.md)
 * 原則: [principles.md](./principles.md)

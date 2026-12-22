@@ -18,7 +18,7 @@
 
 ---
 
-## サマリ (件数)
+## サマリ (件数) `{@cross_plugin_remaining_matrix:s-h001}`
 
 | リポジトリ | Local | Webinar 実装待ち | HTTPS + Zoom | 備考 |
 | --- | ---: | ---: | ---: | --- |
@@ -28,7 +28,7 @@
 
 ---
 
-## S2J Webinar Survey
+## S2J Webinar Survey `{@cross_plugin_remaining_matrix:s-s2j-webinar-survey}`
 
 正本: [status.md §100%](../s2j-webinar-survey/docs/status.md#100-完了条件チェックリスト) / [test-results.md](../s2j-webinar-survey/docs/test-results.md) ([GitHub](https://github.com/stein2nd/s2j-webinar-survey/blob/main/docs/status.md))
 
@@ -41,7 +41,7 @@
 | 設定 / 永続化 / 下書き / アンインストール | Integration 9 本 + unit 6 |
 | 品質 | 3a CI + 3b local + `lint:php` + test-results |
 
-### ゲートのみ (チェックリスト `[ ]` ではない)
+### ゲートのみ (チェックリスト `[ ]` ではない) `{@cross_plugin_remaining_matrix:s-h003}`
 
 | # | 内容 | HTTPS + Zoom |
 | --- | --- | :---: |
@@ -50,7 +50,7 @@
 
 ---
 
-## S2J Webinar (+ Webinar Service)
+## S2J Webinar (+ Webinar Service) `{@cross_plugin_remaining_matrix:s-s2j-webinar-webinar-service}`
 
 正本: [status.md §100%](./status.md#100-完了条件チェックリスト) / [test-results.md](./test-results.md)
 
@@ -74,7 +74,7 @@
 | 運用 P2b | `GET …/tracking-sources` (取り込み) | | | **2026-10-19** — [source_qr_tracking_rest §実装](./source_qr_tracking_rest_spec.md#実装-本プラグイン)。実 Zoom GET は E2 |
 | 運用 P3 | 配配メール (ラクス) | — | — | status 100% 外 |
 
-### 外部結合ゲート (詳細)
+### 外部結合ゲート (詳細) `{@cross_plugin_remaining_matrix:s-h005}`
 
 | # | 内容 | Local | HTTPS + Zoom |
 | --- | --- | :---: | :---: |
@@ -87,7 +87,7 @@
 
 ---
 
-## S2J Webinar Source QR
+## S2J Webinar Source QR `{@cross_plugin_remaining_matrix:s-s2j-webinar-source-qr}`
 
 正本: [status.md §100%](../s2j-webinar-source-qr/docs/status.md#100-完了条件チェックリスト) / [test-results.md](../s2j-webinar-source-qr/docs/test-results.md) ([GitHub](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/status.md))
 
@@ -111,7 +111,7 @@
 | 品質 | **E3** 取り込み | | | ● |
 | 品質 | Webinar § Source QR — 定義 REST E2E | | | **E7 Pass 2026-10-19** |
 
-### 外部結合ゲート (参照)
+### 外部結合ゲート (参照) `{@cross_plugin_remaining_matrix:s-h007}`
 
 | # | 内容 | Local | HTTPS + Zoom |
 | --- | --- | :---: | :---: |
@@ -124,7 +124,7 @@
 
 ---
 
-## 推奨の進め方 (依存順)
+## 推奨の進め方 (依存順) `{@cross_plugin_remaining_matrix:s-h008}`
 
 1. **Local 自動** — 各 repo [status §推奨テスト実施順](./status.md#status-test-order) 順0–2。
     * **Webinar** — 順0–3 Pass 済 + **P2a / handoff / E7 (2026-10-19)**。[test-results §最新結果](./test-results.md#最新結果)。
@@ -134,7 +134,7 @@
 
 ---
 
-## メンテナンス
+## メンテナンス `{@cross_plugin_remaining_matrix:s-h009}`
 
 * 各 repo の `status.md` で `[ ]` / `[x]` を更新したら、**3 リポジトリ** の `docs/cross_plugin_remaining_matrix.md` を同じ内容で揃える (相対リンク行のみ各 repo 向けに調整可)。
 * 配置: `s2j-webinar/docs/` (本ファイル)、`s2j-webinar-survey/docs/`、`s2j-webinar-source-qr/docs/`。Local モノレポでは `wp-content/plugins/` 直下の兄弟パス。

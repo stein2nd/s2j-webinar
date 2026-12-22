@@ -2,21 +2,21 @@
 
 S2J Webinar 仕様 v0.0.2 (運用素材) です。handoff 全体は [source_qr_handoff_spec.md](./source_qr_handoff_spec.md)。ソース定義一覧は [source_qr_tracking_definitions_rest_spec.md](./source_qr_tracking_definitions_rest_spec.md)。マッピングは [s2j-webinar-service / tracking_import_spec.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/core/tracking_import_spec.md)。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@source_qr_tracking_rest_spec:s-h001}`
 
 [S2J Webinar Source QR](https://github.com/stein2nd/s2j-webinar-source-qr) の管理 UI から、**OAuth token を渡さず** 接続先のソース追跡リンク一覧を取得できる **本プラグイン専用 REST** を定義します。
 
 * 呼び出し: Source QR → **本 REST** → Service (`build` / `map`) → Zoom GET → 正規化 `items[]` を返す。
 * [同期実行仕様](./sync_execution_spec.md) の `plan` / `build_webinar_request` 列には **載せない** (集客素材用の読み取り専用経路)。
 
-## 非対象
+## 非対象 `{@source_qr_tracking_rest_spec:s-h002}`
 
 * `_s2j_webinar_source_qr` の読み書き (Source QR 所有)
 * Webinar レコード `status` / `dirty` / `last_error` の更新 (本 REST では **触らない**。OAuth 失敗時も同期用 `last_error` には載せない)
 * 接続先へのリンク **作成** (v0.0.2 `zoom`: ポータル運用。[operational_material_index.md](./operational_material_index.md))
 * 匿名・外部システム向け公開 API (Cookie + REST nonce の編集者のみ)
 
-## エンドポイント (初版)
+## エンドポイント (初版) `{@source_qr_tracking_rest_spec:s-h003}`
 
 初版は **GET のみ**。POST で取り込み結果をプッシュする形は採用しません (Source QR がパネル文書にマージする)。
 
@@ -27,7 +27,7 @@ S2J Webinar 仕様 v0.0.2 (運用素材) です。handoff 全体は [source_qr_h
 | Route | `/events/(?P<post_id>[\d]+)/tracking-sources` |
 | 完全 URL 例 | `/wp-json/s2j-webinar/v1/events/123/tracking-sources` |
 
-## 認可
+## 認可 `{@source_qr_tracking_rest_spec:s-h004}`
 
 Source QR プラグインは **本プラグインが有効** であることを UI で前提とします。無効時は REST 自体が404になりえます (WordPress 標準)。
 
@@ -38,7 +38,7 @@ Source QR プラグインは **本プラグインが有効** であることを 
 | 権限 | `current_user_can( 'edit_post', $post_id )` |
 | OAuth 接続 | サイト option に有効な access token (必要ならリフレッシュ)。未接続は [HTTP 応答](#http-応答-失敗) の `oauth_disconnected` |
 
-## サーバー処理 (パイプライン)
+## サーバー処理 (パイプライン) `{@source_qr_tracking_rest_spec:s-h005}`
 
 同期列とは別の **読み取り専用** 列です。`validate_webinar_record` / `plan_webinar_operations` は **呼びません**。
 
@@ -57,7 +57,7 @@ Source QR プラグインは **本プラグインが有効** であることを 
    * それ以外で `deficiencies` 非空 → REST エラー
    * `deficiencies` 空 → **200** と `items` を返す
 
-## Service deficiency → REST
+## Service deficiency → REST `{@source_qr_tracking_rest_spec:s-service-deficiency-rest}`
 
 [s2j-webinar-service / tracking_import_spec.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/core/tracking_import_spec.md) の `deficiencies` を本 REST の HTTP / `code` に写す **正本** です。評価順は build (手順4) → map (手順7–8)。
 
@@ -75,7 +75,7 @@ Source QR プラグインは **本プラグインが有効** であることを 
 
 上記にない deficiency が返った場合は **502** `tracking_upstream_error` とし、ログにコードを残す (ユーザー向け `message` に列挙しない)。
 
-## 成功レスポンス (200)
+## 成功レスポンス (200) `{@source_qr_tracking_rest_spec:s-h007}`
 
 Content-Type: `application/json`
 
@@ -100,7 +100,7 @@ Content-Type: `application/json`
 
 Zoom 生 JSON、token、`deficiencies` 生コードは **レスポンスに含めません**。
 
-## HTTP 応答 (失敗)
+## HTTP 応答 (失敗) `{@source_qr_tracking_rest_spec:s-http}`
 
 WordPress REST 慣習に従い、`{ "code", "message", "data": { "status": N } }` 形とします。`message` は i18n 済みの **短い** ユーザー向け文です (生の Zoom body や deficiency 列挙を出さない)。
 
@@ -124,7 +124,7 @@ WordPress REST 慣習に従い、`{ "code", "message", "data": { "status": N } }
 
 ログ (サーバー) には HTTP status、deficiency コード、post_id を残してかまいません。**token と応答 body 全文はログに出しません** ([oauth_and_settings_spec.md](./oauth_and_settings_spec.md))。
 
-## クライアント (Source QR)
+## クライアント (Source QR) `{@source_qr_tracking_rest_spec:s-source-qr}`
 
 本プラグインのイベントパネル JS から呼ぶ必要は、**初版ではありません** (入口は Source QR のみ)。
 
@@ -136,15 +136,15 @@ WordPress REST 慣習に従い、`{ "code", "message", "data": { "status": N } }
 | マージ | 返却 `items` を [Source QR persistence_spec.md](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/persistence_spec.md) の規則でパネル文書に反映 |
 | 保存 | マージ後は Source QR の `POST /s2j-webinar-source-qr/v1/events/{post_id}/document/draft` ([Source QR rest_api_spec.md](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/rest_api_spec.md)) |
 
-## OAuth スコープ (実装時)
+## OAuth スコープ (実装時) `{@source_qr_tracking_rest_spec:s-oauth}`
 
 `GET …/tracking_sources` に必要な Zoom スコープは **実装着手時に Marketplace で確定** します ([tracking_import_spec.md](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/core/tracking_import_spec.md))。確定後、[oauth_and_settings_spec.md](./oauth_and_settings_spec.md) の要求スコープ一覧を v0.0.2改訂で更新します。
 
-## v0.0.2での位置付け
+## v0.0.2での位置付け `{@source_qr_tracking_rest_spec:s-v0}`
 
 * Source QR **取り込み UI** は本 REST 成功時に `items[]` をマージする (未 OAuth / 未 `_s2j_webinar_id` 時は spec どおり `4xx`)。手入力 URL + QR のみでも初版 UI は完了可 ([source_qr_handoff_spec.md](./source_qr_handoff_spec.md))。
 
-## 実装 (本プラグイン)
+## 実装 (本プラグイン) `{@source_qr_tracking_rest_spec:s-h012}`
 
 | 層 | パス |
 | --- | --- |
@@ -156,7 +156,7 @@ WordPress REST 慣習に従い、`{ "code", "message", "data": { "status": N } }
 
 実 Zoom GET の Pass は [status.md §外部結合 E2](./status.md#status-external) (HTTPS)。Local の3b は Marketplace 不要のモック HTTP。
 
-## 関連
+## 関連 `{@source_qr_tracking_rest_spec:s-h013}`
 
 * handoff: [source_qr_handoff_spec.md](./source_qr_handoff_spec.md)
 * 定義 REST: [source_qr_tracking_definitions_rest_spec.md](./source_qr_tracking_definitions_rest_spec.md)
@@ -164,7 +164,7 @@ WordPress REST 慣習に従い、`{ "code", "message", "data": { "status": N } }
 * HTTP / Bearer: [oauth_and_settings_spec.md](./oauth_and_settings_spec.md)
 * 同期との分離: [sync_execution_spec.md](./sync_execution_spec.md)
 
-## 改訂履歴 (v0.0.2)
+## 改訂履歴 (v0.0.2) `{@source_qr_tracking_rest_spec:s-v0-2}`
 
 | 日付 | 内容 |
 | --- | --- |

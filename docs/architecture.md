@@ -1,16 +1,16 @@
 # S2J Webinar - アーキテクチャー
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@architecture:s-h001}`
 
 OAuth、HTTP、メタ、画面を WordPress 側に閉じ、計算を `s2j/webinar-service` に任せます。GatherPress フォークは改変しません。
 
-## 設計方針
+## 設計方針 `{@architecture:s-h002}`
 
 * 本プラグインはアダプタ。FOP (Functional Object-Oriented Programming) の計算はサービス。
 * フック登録、設定、メタ、`wp_remote_*` は本プラグイン。
 * クラスを使ってよいのはこの境界 (画面、HTTP、永続化)。
 
-## レイヤー構成
+## レイヤー構成 `{@architecture:s-h003}`
 
 | 層 | 責務 | 非責務 |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ flowchart TD
   Z -->|"Webhook"| A
 ```
 
-## フォルダー構成 (想定)
+## フォルダー構成 (想定) `{@architecture:s-h004}`
 
 ```plaintext
 s2j-webinar/
@@ -48,7 +48,7 @@ s2j-webinar/
 └── languages/
 ```
 
-## 技術スタック
+## 技術スタック `{@architecture:s-h005}`
 
 | 項目 | 方針 |
 | --- | --- |
@@ -56,7 +56,7 @@ s2j-webinar/
 | JS | Gutenberg / `@wordpress/*`、Vite ビルド |
 | ドキュメント lint | `@s2j/docs-linter` / `npm run lint:docs` |
 
-## 関連
+## 関連 `{@architecture:s-h006}`
 
 * 原則: [principles.md](./principles.md)
 * 実行: [sync_execution_spec.md](./sync_execution_spec.md)

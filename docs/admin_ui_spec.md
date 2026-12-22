@@ -1,10 +1,10 @@
 # S2J Webinar - 管理 UI 仕様
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@admin_ui_spec:s-h001}`
 
 管理者が接続を済ませ、営業担当者がイベント編集パネルだけで Webinar の登録・更新・削除・「プロバイダー名付きで開く」を終えられるようにします (初版プロバイダーは `zoom`)。
 
-## サイト設定
+## サイト設定 `{@admin_ui_spec:s-h002}`
 
 正本の項目と秘密扱いは [oauth_and_settings_spec.md](./oauth_and_settings_spec.md) です。
 
@@ -17,7 +17,7 @@ GatherPress → Webinar タブの認証・Webhook 項目には用途ガイド (d
 
 **Marketplace 手順 (Zoom ほか):** GatherPress → Webinar タブ先頭に **Provider setup guide** リンク (既定: GitHub [`provider_setup_guides.md`](./provider_setup_guides.md))。URL は `s2j_webinar_provider_setup_guide_url` フィルターで差し替え可。
 
-### 設定フォームの POST 先 (実装)
+### 設定フォームの POST 先 (実装) `{@admin_ui_spec:s-post}`
 
 | 画面 | Save settings | Connect / Disconnect |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ OAuth コールバック後の通知・接続状態は **設定 → S2J Webinar*
 
 Local / Studio での Zoom Marketplace 制約 (Webhook / OAuth) と外部ゲート E1–E6 の **Local 可 / 要 HTTPS** は [status.md §外部結合ゲート](./status.md#status-external) と [test-results.md](./test-results.md) を正とする。
 
-## イベント編集パネル
+## イベント編集パネル `{@admin_ui_spec:s-h004}`
 
 | 項目 | 内容 |
 | --- | --- |
@@ -37,7 +37,7 @@ Local / Studio での Zoom Marketplace 制約 (Webhook / OAuth) と外部ゲー�
 | Survey | 別プラグインのパネルと同居。設問 UI は持たない |
 | 権限 | そのイベントを編集できるユーザー |
 
-### パネルに出す項目 (初版)
+### パネルに出す項目 (初版) `{@admin_ui_spec:s-h005}`
 
 * 接続状態の要約 (未接続なら `%s is not connected…` + 設定への誘導。Client 入力は出さない)
 * 録画方式 (`none` / `cloud` / `local`)。デフォルト表示はクラウド
@@ -54,7 +54,7 @@ Local / Studio での Zoom Marketplace 制約 (Webhook / OAuth) と外部ゲー�
   * **Delete from %s** — 確認 `Remove this webinar from %s?` 必須
 * 定員を超えそうな場合は、ライブストリームを別途検討する旨の案内 (配信 URL / ストリームキーは送らない・入力しない)
 
-### パネルに出さない項目 (初版)
+### パネルに出さない項目 (初版) `{@admin_ui_spec:s-h006}`
 
 * 接続先プロバイダの選択 UI (サイト **設定 → S2J Webinar** で slug 表示のみ。イベントパネルには出さない)
 * パスコード、チャットデフォルト、継承7項目の個別編集
@@ -62,19 +62,19 @@ Local / Studio での Zoom Marketplace 制約 (Webhook / OAuth) と外部ゲー�
 * Survey 設問の編集 (Survey プラグイン)
 * Source QR の **QR / チャネル編集 UI** (本パネルは handoff **入口** と CoverArt / フライヤーのみ)
 
-### タイトル・説明・日時
+### タイトル・説明・日時 `{@admin_ui_spec:s-h007}`
 
 * タイトル (`topic`) と概要 (`agenda`) は、投稿タイトルと抜粋を使う。パネルに二重入力しない。
 * 日時は GatherPress の日時 UI を使う。パネルに開始・終了の二重入力しない。
 
-## 保存と同期のトリガー
+## 保存と同期のトリガー `{@admin_ui_spec:s-h008}`
 
 Survey プラグインの永続化にそろえます。**パネル編集キー**だけを `show_in_rest` 付きで `register_post_meta` し、**GatherPress イベント編集からの明示の投稿「更新」** の `save_post` でサーバーが正規化してメタに書きます。キー区分の正本は [data_dictionary.md](./data_dictionary.md)。クライアントのレコード `status` は信頼しません。1オブジェクトにまとめる形は初版に入れません。
 
 除外 (メタの正規化書き込みも Zoom HTTP もしない): autosave、リビジョン、Quick Edit、一括編集、WP-CLI、**本プラグイン独自のカスタム REST によるメタ保存** (初版)。  
 **許可:** エディター経由のコア投稿更新 REST (パネル編集キーの `show_in_rest` 搬送) + `save_post` でのサーバー正規化。
 
-### Gutenberg クライアント {#gutenberg-クライアント}
+### Gutenberg クライアント {#gutenberg-クライアント} `{@admin_ui_spec:s-gutenberg-gutenberg-}`
 
 実装: [`src/gutenberg/index.tsx`](../src/gutenberg/index.tsx)。
 
@@ -99,13 +99,13 @@ Survey プラグインの永続化にそろえます。**パネル編集キー**
 | **Open in {provider}** (msgid `Open in %s`) | `build_webinar_request( 'get', … )` のみ (`webinar_id` 非空ゲート)。`start_url` を保存せず開く。応答 `join_url` / `webinar_uuid` 非空の場合だけメタ (と `join_url` なら公開欄) を更新。空なら既存を消さない。失敗時は `last_error` 可 |
 | **Delete from {provider}** (msgid `Delete from %s`) | 確認後 `intend_delete` |
 
-## 不足・失敗の表示
+## 不足・失敗の表示 `{@admin_ui_spec:s-h010}`
 
 * サービスの不足コード / 例外メッセージから、適切なメッセージ文を表示する (国際化関数を経由)。
 * 画面に生の deficiency code やスタックを出さない。
 * 書き込み同期で不足がある場合は HTTP しない。「Open in %s」は topic 等の不足ではとめない。
 
-## i18n
+## i18n `{@admin_ui_spec:s-i18n}`
 
 * PHP / JS への日本語直書きスクリプトにしない。msgid は英語基本。プロバイダー名は msgid に含めず **`%s` / `%1$s` プレースホルダ** + 実行時の表示名 ([`WebinarProvider`](../includes/Provider/WebinarProvider.php) / Gutenberg の `providerLabel`)。
 * PHP の `__()` 等の第2引数 (text domain) は **`'s2j-webinar'` 文字列リテラル** とする (`wp i18n make-pot` が `Constants::TEXT_DOMAIN` だけでは抽出しないため)。
@@ -116,7 +116,7 @@ Survey プラグインの永続化にそろえます。**パネル編集キー**
 * 仕様書中の日本語は製品文案・説明であり、実装ソースではない。
 * REST エラー文 (例: Source QR 取り込み [`TrackingSourcesImport.php`](../includes/SourceQr/TrackingSourcesImport.php) の `oauth_disconnected` / `tracking_upstream_error`) も **プロバイダー名は `%s` + `WebinarProvider::label()`**。詳細は [source_qr_tracking_rest_spec.md §HTTP 応答 (失敗)](./source_qr_tracking_rest_spec.md#http-応答-失敗)。
 
-## 関連
+## 関連 `{@admin_ui_spec:s-h012}`
 
 * 原則: [principles.md](./principles.md)
 * データ辞書: [data_dictionary.md](./data_dictionary.md)

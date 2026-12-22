@@ -91,3 +91,11 @@ tests/.wordpress-tests-lib/
 
 # i18n — languages/*-{32hex}.json (JED) はコミット対象。gitignore しない。
 # 孤児 JED は npm run makejson (purge 既定) で削除。--no-purge は makejson:keep のみ。
+
+# Cursor / VS Code workspace (local)
+*.code-workspace
+
+# Editor / agent (local only; shared project rules under .cursor/rules/)
+!.cursor/*
+!.cursor/rules/
+!.cursor/rules/**

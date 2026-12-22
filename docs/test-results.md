@@ -6,7 +6,7 @@
 
 [status.md](./status.md) — 実装％・[§推奨テスト実施順](./status.md#status-test-order)・[§外部結合](./status.md#status-external) (E7 = Source QR 定義 REST)。
 
-## 段階的な導入 (3段階)
+## 段階的な導入 (3段階) `{@test-results:s-h001}`
 
 | 段階 | 目的 | 主なツール | 本リポジトリの状態 |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 
 段階1と2は「実際の WordPress サイト」。段階 **3a** は WordPress を起動しない。段階 **3b** はテスト専用 DB のみ (Local 開発 DB を直接書き換えない)。
 
-### Docker なしの開発環境
+### Docker なしの開発環境 `{@test-results:s-docker}`
 
 [S2J Webinar Source QR test-results §Docker なし](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/test-results.md#docker-なしの開発環境) と同型。
 
@@ -29,7 +29,7 @@
 
 日常のループ例: **`npm run test:unit:php:unit-only`** → **`npm run lint:php`** → (統合を触ったら) **`npm run test:unit:php:local`** (**22 + 14**、GP 読込時)。
 
-## 推奨実施順 (Source QR 同型・ localhost 自動テスト優先) {#推奨実施順-source-qr-同型localhost-自動テスト優先}
+## 推奨実施順 (Source QR 同型・ localhost 自動テスト優先) {#推奨実施順-source-qr-同型localhost-自動テスト優先} `{@test-results:s-h003}`
 
 **段階 (1/2/3)** と **環境 (localhost / HTTPS)** は別軸です。先に **localhost で完結する自動テスト** をそろえ、Zoom OAuth / 実 API は後回しにします ([status.md §推奨テスト実施順](./status.md#status-test-order))。
 
@@ -44,7 +44,7 @@
 
 **補足:** 段階1に HTTPS 版は通常なし。順 **0** は段階番号より先に回してよい。HTTPS 行は **CI 必須条件にしない**。
 
-### localhost で可能 / 不可能 (Source QR 対照)
+### localhost で可能 / 不可能 (Source QR 対照) `{@test-results:s-localhost-source-qr}`
 
 | 観点 | Local / Studio (`localhost`) | 備考 |
 | --- | --- | --- |
@@ -70,7 +70,7 @@
 
 ---
 
-## 第1段階: Local (結合スモーク)
+## 第1段階: Local (結合スモーク) `{@test-results:s-local}`
 
 日常の **Local 等の開発サイト** の `wp-content/plugins/s2j-webinar` に置いた状態で確認します (サイト名・パスは環境依存のため、手順では固定しません)。
 
@@ -96,7 +96,7 @@ npm run test:smoke:local
 
 GatherPress + 本プラグイン有効化、REST ルート、Service 関数到達を確認します。Gutenberg UI ・OAuth は手動項目として残します。
 
-### 手動チェックリスト結果 (Pass 記録)
+### 手動チェックリスト結果 (Pass 記録) `{@test-results:s-pass}`
 
 [第1段階](#第1段階-local-結合スモーク) の #1–8 を、Zoom Marketplace / HTTPS OAuth を **要求しない範囲** で確認した記録です。#6 OAuth Connect は [段階1–2で省略可](#段階的な導入-3段階) のため **SKIP (意図的)** とします。
 
@@ -121,14 +121,14 @@ GatherPress + 本プラグイン有効化、REST ルート、Service 関数到�
 
 ---
 
-## 第2段階: WordPress Studio (再現可能な検証環境)
+## 第2段階: WordPress Studio (再現可能な検証環境) `{@test-results:s-wordpress-studio}`
 
 [WordPress Studio](https://developer.wordpress.com/docs/developer-tools/studio/) を、Local とは別系統の **検証用サイト工場** として使います。
 
 * **Local:** いつもの開発・手動スモーク (段階1)
 * **Studio:** 同じ手順で立ち上がる **テスト専用サイト** (WP / PHP 差、**GatherPress + 本プラグイン** の事前配置)
 
-### 想定する使い方 (Blueprint 完成後)
+### 想定する使い方 (Blueprint 完成後) `{@test-results:s-blueprint}`
 
 1. Studio → Upload Blueprint → [`studio/smoke-test-blueprint.json`](../studio/smoke-test-blueprint.json) ([Blueprints](https://developer.wordpress.com/docs/developer-tools/studio/blueprints/) 形式)。GatherPress は Blueprint 内で有効化。
 2. 生成サイトに **`npm run build:production` 済み** + `composer install --no-dev` 済みの本プラグインを symlink / コピーし、`wp plugin activate s2j-webinar`。
@@ -141,11 +141,11 @@ GatherPress + 本プラグイン有効化、REST ルート、Service 関数到�
 
 ---
 
-## 第3段階: PHPUnit
+## 第3段階: PHPUnit `{@test-results:s-phpunit}`
 
 [S2J MediaLibrary Date Corrector](https://github.com/stein2nd/s2j-media-library-date-corrector) と同様、**ローカルデフォルトは wp-env / Docker 不要** です。開発サイト DB (`local` 等) とは **別名のテスト DB** を使います (`.env.tests.example`)。
 
-### 3a. 純 PHPUnit (CI ・日常)
+### 3a. 純 PHPUnit (CI ・日常) `{@test-results:s3}`
 
 WordPress / MySQL なし。`s2j/webinar-service` 連携とアダプタの純ロジック (`tests/`、`Integration` 除外)。
 
@@ -160,7 +160,7 @@ npm run test:unit:php:unit-only
 
 設定: `phpunit.unit.xml.dist`。GitHub Actions (`.github/workflows/phpunit.yml`) は `npm run test:unit:php:unit-only` を実行します。ローカル 3b は **PHPUnit 11** + `tests/.wordpress-tests-lib`。`bin/phpunit-local.sh` が [`bin/patch-wp-tests-phpunit11.php`](../bin/patch-wp-tests-phpunit11.php) で WP テスト lib の `expectDeprecated()` を PHPUnit 11 互換にパッチします (wp-env 不要)。
 
-### 3b. WordPress 統合 PHPUnit (ローカル MySQL)
+### 3b. WordPress 統合 PHPUnit (ローカル MySQL) `{@test-results:s3-2}`
 
 `WP_UnitTestCase` 利用の `tests/Integration/` (REST、GatherPress 境界など)。
 
@@ -187,7 +187,7 @@ npm run test:unit:php:local
 
 ---
 
-## 最新結果
+## 最新結果 `{@test-results:s-h012}`
 
 | 日付 | 段階 | 環境 | 結果 | メモ |
 | --- | --- | --- | --- | --- |
@@ -208,6 +208,6 @@ npm run test:unit:php:local
 
 実行後、日付、Pass/Fail、メモを追記してください。
 
-### 外部結合ゲート (E1– E7)
+### 外部結合ゲート (E1– E7) `{@test-results:s-e1-e7}`
 
 Zoom 実 API ・OAuth 完了・ Webhook 等の Pass は [status.md §外部結合ゲート](./status.md#status-external) を参照。**Local (`http` localhost / 127.0.0.1) で Pass しにくい項目 (E1– E4等)** と **要 HTTPS (ステージング / ngrok)** の区別は同表の **Local 可 / 要 HTTPS** 列に記載。**E7** (Source QR 定義 REST) は **P2a 実装後 Local 可**。段階1–2の smoke Pass だけでは E1– E7は満たさない。

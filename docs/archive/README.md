@@ -4,7 +4,7 @@
 
 規則の正本は [../governance/documentation_governance.md](../governance/documentation_governance.md) の「イニシアチブ証跡 (archive)」です。
 
-## 命名
+## 命名 `{@readme:s-h001}`
 
 | 種類 | フォルダー | 中身 |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | 改修イニシアチブ | `mod-<slug>/` | 同上 |
 | 仕様リライトの旧正本 | `spec-<slug>/` (または簡潔な英文名) | 旧仕様一式の freeze。三点セットは不要 |
 
-## 索引
+## 索引 `{@readme:s-h002}`
 
 | 日付 | フォルダー | 種別 | 一言 | 備考 |
 | --- | --- | --- | --- | --- |

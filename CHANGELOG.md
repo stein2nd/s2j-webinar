@@ -2,6 +2,20 @@
 
 ## unreleased
 
+## 0.0.1 - 2026-12-22
+
+### Added
+
+* `.cursor/rules/japanese-locale.mdc`: Cursor エージェント向け日本語ロケールルール (中国語・簡体字語彙の混入防止。README、`docs/**`、CHANGELOG 等)
+* `scripts/sync-package-lock-version.mjs` と npm `version:sync:lock` / `version:check:lock`: `package.json` の `version` を `package-lock.json` のルートバージョンに同期 (`--check` で差分のみ検証)
+* `scripts/apply-heading-tags.py` と npm `docs:heading-tags`: `docs_mod/**`・`docs/**` の ATX 見出しに `{@<doc>:s…}` 形式のタグを付与 (`CHANGELOG.md` は対象外。コードブロック内、各ファイル先頭見出しも対象外)
+
+### Changed
+
+* **repo**: `.gitignore`: ローカル向け `*.code-workspace` を除外し、共有 `.cursor/rules/**` を追跡対象に含める
+* npm (dev) — `@wordpress/*` パッチ、`rollup` **5** / `sass` **2** / `vite` **8.4** / Stylelint **18.2** / `@s2j/docs-linter` 等 ([`package.json`](package.json))
+* [`composer.lock`](composer.lock) — PHPStan **2.4.0** 等 dev 依存パッチ
+
 ## 0.0.1 - 2026-11-20
 
 ### Changed

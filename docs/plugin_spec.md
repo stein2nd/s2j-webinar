@@ -2,7 +2,7 @@
 
 統合見取り図として `docs/` に置きます。細部の正本は分割仕様 ([specs.md](./specs.md) の一覧) です。計算の正本は [Webinar Service の docs/](https://github.com/stein2nd/s2j-webinar-service/blob/main/docs/specs.md) です。記録日は2026-10-09です。
 
-## 概要
+## 概要 `{@plugin_spec:s-h001}`
 
 本プラグインは、GatherPress のイベント編集画面から Zoom Webinar を作成・更新・削除し、「Zoom で開く」(`get`) するための WordPress コンパニオンです。管理画面のプラグイン名は「S2J Webinar」です。
 
@@ -15,7 +15,7 @@
 * 営業担当者が、イベントと同じ編集画面から Webinar を登録・更新できる。
 * Zoom REST の規則を WordPress に埋め込まず、[S2J Webinar Service](https://github.com/stein2nd/s2j-webinar-service) の純関数に閉じる。
 
-## 位置付け
+## 位置付け `{@plugin_spec:s-h002}`
 
 | 層 | 名称 | 役割 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@
 | 計算 | [s2j-webinar-service](https://github.com/stein2nd/s2j-webinar-service) | 検証、操作計画、リクエスト材料、応答マッピング。WordPress を知らない |
 | 設問 | [S2J Webinar Survey](https://github.com/stein2nd/s2j-webinar-survey) | 設問の検査と保存。本プラグインは `ready` 文書の添付だけ |
 
-## 目的
+## 目的 `{@plugin_spec:s-h003}`
 
 初版で、運営者がイベント編集画面から、下記を終えることです。
 
@@ -35,7 +35,7 @@
 * Webhook で開催中 / 終了を反映する。
 * Survey の `ready` 文書があれば `attach_survey` で付ける (マッピングはサービス)。
 
-## 非目標 (初版)
+## 非目標 (初版) `{@plugin_spec:s-h004}`
 
 * 検証・操作計画・パス / ボディ / 応答マッピングの規則本体 (サービス)
 * Zoom 作成画面の全項目再現
@@ -46,7 +46,7 @@
 * GatherPress フォーク本体の改変、WordPress.org への掲載
 * 設問の検査・助言 (Survey / Survey Service)
 
-## サービスとの境界
+## サービスとの境界 `{@plugin_spec:s-h005}`
 
 | 本プラグイン | サービス |
 | --- | --- |
@@ -59,7 +59,7 @@
 
 詳細: [sync_execution_spec.md](./sync_execution_spec.md)、[data_dictionary.md](./data_dictionary.md)、[survey_handoff_spec.md](./survey_handoff_spec.md)。
 
-## サイト設定・画面・同期および Webhook
+## サイト設定・画面・同期および Webhook `{@plugin_spec:s-webhook}`
 
 要約のみです。正本は分割仕様です。
 
@@ -70,7 +70,7 @@
 * Webhook: [webhook_spec.md](./webhook_spec.md)
 * キー一覧: [data_dictionary.md](./data_dictionary.md)
 
-## 設計方針
+## 設計方針 `{@plugin_spec:s-h007}`
 
 [kis-wordpress エコシステム仕様](https://github.com/stein2nd/kis-wordpress/blob/main/docs_mod/specs.md) および [wp-plugin-spec](https://github.com/stein2nd/wp-plugin-spec) に従います。ドメイン判断はサービス側の純関数です。本プラグインはアダプタです。詳細は [principles.md](./principles.md) です。
 
@@ -78,7 +78,7 @@ Composer で `s2j/webinar-service` を require します。参照は [S2J Slug G
 
 プラグイン無効化の場合は、メタとサイト設定を残します。プラグインをアンインストールの場合は、本プラグイン所有のイベントメタ (明示リスト。`_s2j_webinar_survey` は除外) と本プラグインのサイト option だけを消します。ワイルドカード `_s2j_webinar_*` では消しません。Zoom 上の Webinar は変更しません (削除 API は呼ばない)。所有キーの正本は [data_dictionary.md](./data_dictionary.md) です。
 
-## 関連リポジトリ
+## 関連リポジトリ `{@plugin_spec:s-h008}`
 
 | 名称 | 種別 | 役割 |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Composer で `s2j/webinar-service` を require します。参照は [S2J Slug G
 | [kis-wordpress](https://github.com/stein2nd/kis-wordpress) | モノレポ | サイト専用プラグイン群 |
 | [kis2026_base](https://github.com/stein2nd/kis2026_base) | テーマ | 見た目。本機能の画面は持たない |
 
-## 実装順
+## 実装順 `{@plugin_spec:s-h009}`
 
 1. プラグインの骨格、サイト設定、OAuth、トークン保存。
 2. イベントパネル (Slot Fill)、メタ保存、レコード組立。
@@ -100,7 +100,7 @@ Composer で `s2j/webinar-service` を require します。参照は [S2J Slug G
 6. Survey `ready` の `attach_survey`。
 7. 運用素材 — CoverArt / フライヤー (P1)、Source QR 定義 / 取り込み REST + handoff (P2) — [status.md §運用素材](./status.md#status-operational)。
 
-## 採用した方針 (要約)
+## 採用した方針 (要約) `{@plugin_spec:s-h010}`
 
 * 本プラグインはアダプタ。計算規則はサービス。メタキー名は本仕様だけに置く。
 * サイトに Zoom は1アカウント。初版の接続先 UI は Zoom 固定。
@@ -114,7 +114,7 @@ Composer で `s2j/webinar-service` を require します。参照は [S2J Slug G
 * アンインストールは本プラグイン所有キーの明示リスト + サイト option のみ。`_s2j_webinar_survey` / `_s2j_webinar_source_qr` は触らない。Zoom は変更しない。
 * Source QR — 定義 REST (P2a) + 取り込み REST (P2b) + パネル handoff (`s2j_webinar.open_source_qr`)。正本 [source_qr_handoff_spec.md](./source_qr_handoff_spec.md)、[source_qr_tracking_definitions_rest_spec.md](./source_qr_tracking_definitions_rest_spec.md)、[source_qr_tracking_rest_spec.md](./source_qr_tracking_rest_spec.md)。
 
-## 改訂履歴
+## 改訂履歴 `{@plugin_spec:s-h011}`
 
 | 日付 | 内容 |
 | --- | --- |

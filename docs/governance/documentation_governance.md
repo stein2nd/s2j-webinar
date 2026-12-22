@@ -4,11 +4,11 @@
 
 共通の要約は [wp-plugin-spec / SPECS.md](https://github.com/stein2nd/wp-plugin-spec/blob/main/docs/SPECS.md) §4です。ひな型は [DOCUMENTATION_GOVERNANCE_TEMPLATE.md](https://github.com/stein2nd/wp-plugin-spec/blob/main/docs/DOCUMENTATION_GOVERNANCE_TEMPLATE.md) です。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@documentation_governance:s-h001}`
 
 README と `docs/` の説明・命名が、実装とサービス契約からずれないようにします。「正本はどれか」「完了したら何を freeze するか」を、毎回説明しなくてよくします。
 
-## 1. Source of Truth
+## 1. Source of Truth `{@documentation_governance:s1}`
 
 | 対象 | 正本 |
 | --- | --- |
@@ -22,7 +22,7 @@ README と `docs/` の説明・命名が、実装とサービス契約からず�
 
 矛盾時は **規則・契約の正本** (計算はサービス側、メタ・画面は本 `docs/`) を直し、README、要約、usage を追随させます。メタキー名をサービス仕様に書き戻しません。
 
-## 2. 用語
+## 2. 用語 `{@documentation_governance:s2}`
 
 * コード名・キー名は [data_dictionary.md](../data_dictionary.md) と Webinar Service の contracts に従う。
 * 画面の表示文言は、「適切なメッセージ文を表示する」と書き、国際化関数の経由を前提とする。
@@ -39,30 +39,30 @@ README と `docs/` の説明・命名が、実装とサービス契約からず�
 * 配配メールはラクス社のサービス名である。初出は「配配メール (ラクス)」と書く。
 * FOP は初出で Functional Object-Oriented Programming と展開する。
 
-## 3. Lint
+## 3. Lint `{@documentation_governance:s3}`
 
 * `@s2j/docs-linter` を SoT とする。
 * ローカルと CI で同じ `npm run lint:docs` を使う。
 * 対象は `README.md`、`CHANGELOG.md`、および `docs/` / `docs_mod/` 配下の仕様 Markdown である。
 
-## 4. 分割ルール
+## 4. 分割ルール `{@documentation_governance:s4}`
 
 * 新規仕様は [specs.md](../specs.md) のレイヤーに分類する。
 * 必要になるまで、他製品にある層 (OpenAPI / SRE 等) を増やさない。
 * Zoom パス・ボディの複製を本キットに置かない。サービスにリンクする。
 
-## 5. 改訂フロー (`docs_mod` → `docs`)
+## 5. 改訂フロー (`docs_mod` → `docs`) `{@documentation_governance:s5}`
 
 * 確定仕様の正本は `docs/` である。
 * 大きな改訂案は `docs_mod/` で起草し、レビュー・合意のあと `docs/` に反映する。
 * 依存リポジトリからのリンクは、可能な限り `docs/` を指すように保つ。
 * 小さな typo は `docs/` を直接直してよい。
 
-## 6. イニシアチブ証跡 (archive)
+## 6. イニシアチブ証跡 (archive) `{@documentation_governance:s6}`
 
 実装・改修の区切りごとに、人が読める合格証跡を残します。機械成果物 (カバレッジ HTML 等) とは別です。
 
-### 6.1. 命名
+### 6.1. 命名 `{@documentation_governance:s6-1}`
 
 `<slug>` は短い kebab-case とします。SemVer はフォルダー名に入れません。
 
@@ -72,7 +72,7 @@ README と `docs/` の説明・命名が、実装とサービス契約からず�
 | 改修イニシアチブ | `docs/archive/mod-<slug>/` |
 | 仕様リライトの旧正本 | `docs/archive/spec-<slug>/` |
 
-### 6.2. 三点セット
+### 6.2. 三点セット `{@documentation_governance:s6-2}`
 
 | ファイル | 書くこと |
 | --- | --- |
@@ -80,7 +80,7 @@ README と `docs/` の説明・命名が、実装とサービス契約からず�
 | `status.md` | 進捗サマリー、完了条件のチェック |
 | `test-results.md` | 仕様条件 ID ごとの PASS / WARN / FAIL |
 
-### 6.3. ライフサイクル
+### 6.3. ライフサイクル `{@documentation_governance:s6-3}`
 
 索引は [archive/README.md](../archive/README.md) です。
 
@@ -90,7 +90,7 @@ README と `docs/` の説明・命名が、実装とサービス契約からず�
 4. フリーズ後 … archive は原則変更しない
 5. 片付け … `docs_mod/` の三点は削除してよい
 
-## 7. `docs/archive/README.md` に置くもの
+## 7. `docs/archive/README.md` に置くもの `{@documentation_governance:s7}`
 
 * 本ガバナンスへのリンク (規則の正本はこちら)
 * 命名の一行要約 (`impl-` / `mod-` / 仕様リライト)
@@ -98,7 +98,7 @@ README と `docs/` の説明・命名が、実装とサービス契約からず�
 
 機械成果物は、archive に置かない。
 
-## 8. `docs_mod/README.md` に置くもの
+## 8. `docs_mod/README.md` に置くもの `{@documentation_governance:s8}`
 
 * 確定正本は `docs/` であること
 * 起草中の仕様ドラフトと、進行中イニシアチブ三点の置き場であること
